@@ -1,0 +1,140 @@
+AI CV Builder – Tehnička dokumentacija (Project Overview)
+1.	Uvod i cilj projekta
+Cilj ovog projekta je razvoj web aplikacije koja koristi veštačku inteligenciju za generisanje, unapređenje i prilagođavanje CV-ja (Curriculum Vitae) u odnosu na konkretne oglase za posao. Aplikacija je namenjena korisnicima koji žele da brzo, jednostavno i efikasno naprave profesionalan CV, ali i da ga prilagode svakom pojedinačnom oglasu kako bi povećali šanse za prolazak kroz ATS (Applicant Tracking Systems) i selekciju regrutera.
+
+Poseban fokus stavljen je na: - intuitivan i vođen korisnički interfejs (step-by-step workflow), - kontinučnu AI asistenciju i sugestije, - edukativnu komponentu (šta čini dobar CV), - skalabilnu arhitekturu pogodnu za komercijalnu upotrebu, - monetizaciju putem paywall modela.
+
+2.	Tehnološki stack
+Frontend
+•	Next.js (App Router) – server-side rendering, SEO optimizacija, performance
+•	TypeScript – tipizacija i stabilnost koda
+•	Tailwind CSS – brza i konzistentna izrada UI-a
+•	Shadcn/UI ili custom UI komponente – moderni i čisti dizajn
+
+Backend / BaaS
+•	Supabase
+•	Authentication (email/password, OAuth – opciono)
+•	PostgreSQL baza podataka
+•	Row Level Security (RLS)
+•	Storage (čuvanje CV verzija)
+
+AI sloj
+•	LLM API (npr. OpenAI ili ekvivalent)
+•	Prompt engineering za:
+•	ekstrakciju podataka iz postojećeg CV-ja,
+•	generisanje opisa iskustava i summary-ja,
+•	prilagođavanje CV-ja u odnosu na oglas za posao,
+•	evaluaciju kvaliteta CV-ja.
+
+Automatizacija
+•	n8n
+•	background workflow-i
+ 
+•	AI obrada teksta
+•	logging i analitika
+
+Plaćanja
+•	Paddle
+•	one-time payments
+•	paywall logika
+•	webhook integracija
+
+3.	Opšti workflow aplikacije
+3.1	Ulazna tačka (Onboarding)
+Korisnik po dolasku u aplikaciju bira jednu od dve opcije: 1. Upload postojećeg CV-ja (PDF / DOCX) - AI parsira dokument - Izvlači relevantne sekcije (Contact, Experience, Skills, itd.) 2. Ručno kreiranje CV-ja - Vođeni koraci (wizard) - AI asistencija u svakom koraku
+
+3.2	Kreiranje osnovnog CV-ja (Base CV)
+Pre nego što je moguće prilagođavanje oglasima, korisnik mora da kreira osnovni CV. Koraci su striktno definisani i predstavljaju logičke sekcije CV-ja:
+1.	Contact
+2.	Ime, email, telefon, LinkedIn, GitHub, lokacija
+
+3.	Experience
+
+4.	Pozicija, kompanija, period
+5.	AI sugestije za bullet-point opise
+
+6.	Fokus na rezultate i metrike
+
+7.	Education
+
+8.	Fakultet, smer, period
+
+9.	Dodatne relevantne edukacije
+
+10.	Skills
+
+11.	Tehničke
+12.	Soft skills
+
+13.	Grupisanje po kategorijama
+ 
+14.	Summary
+
+15.	Kratak profesionalni opis
+
+16.	AI generisan i ručno izmenjiv
+
+17.	Achievements (optional)
+
+18.	Nagrade, certifikati, hackathoni
+
+19.	Interests (optional)
+
+20.	Relevantni interesi (kontrolisano da ne deluje neprofesionalno)
+
+3.3	Edukativna komponenta
+U svakom koraku korisnik dobija: - kratka objašnjenja šta čini dobru sekciju CV-ja, - AI hintove (npr. „Dodaj merljive rezultate“), - primere dobrih praksi.
+
+4.	Side-by-side editor
+Centralni deo aplikacije je side-by-side prikaz: - Leva strana: forma / AI sugestije / objašnjenja - Desna strana: live preview CV-ja
+
+Prednosti: - korisnik odmah vidi efekat svake izmene, - lakše razume kako se CV formira, - smanjen kognitivni napor.
+
+5.	Prilagođavanje CV-ja oglasu za posao
+Nakon kreiranja osnovnog CV-ja, korisnik može: - ubaciti tekst oglasa za posao ili URL - AI analizira oglas: - ključne veštine - zahteve - prioritetne kompetencije
+
+Na osnovu toga sistem: - predlaže koje sekcije naglasiti, - preformuliše Experience i Summary, - reorganizuje redosled sekcija, - predlaže dodatne ili uklanja manje relevantne informacije.
+
+Moguća je izrada više verzija CV-ja po oglasu.
+
+6.	Formatiranje i teme
+Početna verzija
+•	Jedna osnovna tema
+•	Jedna kolona
+•	Minimalistički, ATS-friendly dizajn
+ 
+AI asistencija u formatiranju
+•	predlog optimalne strukture prema oglasu,
+•	automatsko prilagođavanje dužine sekcija,
+•	konzistentna tipografija i razmaci.
+
+7.	Prevod i lokalizacija
+•	Instant prevod CV-ja na srpski jezik
+•	Očuvanje profesionalnog tona
+•	Mogućnost dvojezičnih verzija
+
+8.	Automatizacija pomoću n8n
+n8n workflow-i se koriste za: - asinhrono AI procesiranje (parsing CV-ja, analiza oglasa), - čuvanje istorije generacija, - analitiku (koliko verzija CV-ja je generisano), - slanje sistemskih notifikacija.
+
+9.	Monetizacija i paywall
+Modeli plaćanja
+1.	One-time payment – 1 USD
+2.	generisanje jednog osnovnog CV-ja
+
+3.	Premium – 10 USD
+
+4.	neograničeno prilagođavanje CV-ja različitim oglasima
+
+Tehnička implementacija
+•	Paddle checkout
+•	Webhook potvrda plaćanja
+•	Feature gating na osnovu user plana
+
+10.	Bezbednost i arhitektura
+
+•	Supabase RLS za zaštitu podataka
+•	Svaki CV vezan isključivo za korisnika
+•	Verzije CV-ja se čuvaju i mogu se rollback-ovati
+
+11.	Zaključak
+Ovaj projekat kombinuje savremene web tehnologije, AI i SaaS principe kako bi se napravila realna, tržišno primenljiva aplikacija. Arhitektura je modularna, skalabilna i pogodna kako za akademski kontekst diplomskog rada, tako i za potencijalni dalji razvoj proizvoda.
